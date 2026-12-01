@@ -15,6 +15,7 @@ export default function RootLayout() {
         <AnimatedSplashOverlay />
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="announcements/submit" options={{ title: 'Submit Announcement' }} />
           <Stack.Screen name="announcements/[id]" options={{ title: 'Announcement' }} />
         </Stack>
       </AnnouncementProvider>

@@ -54,3 +54,15 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Announcement form
+
+Open the Announcements tab and select **Submit an announcement**. The form validates a
+non-empty title and a description of at least 10 characters, then shows field-level
+feedback and the app-wide successful submission count. Reset clears the form and its
+feedback.
+
+The form uses `useEffect` only for a mount/unmount diagnostic log; the cleanup runs
+when the route leaves the screen. Title, description, validation errors, and feedback
+stay in local state because they belong only to this form. The successful submission
+count uses React Context because it is shared app-wide.

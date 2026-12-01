@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { AnnouncementCard } from '@/components/AnnouncementCard';
@@ -24,6 +25,9 @@ export default function AnnouncementsScreen() {
             title="Announcements"
             subtitle="Browse campus updates and open an announcement for details."
           />
+          <Link href="/announcements/submit" style={styles.submitLink}>
+            Submit an announcement
+          </Link>
         </View>
       }
     />
@@ -46,6 +50,14 @@ const styles = StyleSheet.create({
     maxWidth: 760,
     alignSelf: 'center',
     marginBottom: 12,
+  },
+  submitLink: {
+    alignSelf: 'flex-start',
+    marginHorizontal: 20,
+    marginBottom: 8,
+    color: '#174A7E',
+    fontSize: 16,
+    fontWeight: '600',
   },
   feedItem: {
     width: '100%',

@@ -30,12 +30,15 @@ const initialAnnouncements: Announcement[] = [
 interface AnnouncementContextValue {
   announcements: Announcement[];
   toggleRead: (id: string) => void;
+  submittedCount: number;
+  recordSubmission: () => void;
 }
 
 const AnnouncementContext = createContext<AnnouncementContextValue | undefined>(undefined);
 
 export function AnnouncementProvider({ children }: PropsWithChildren) {
   const [announcements, setAnnouncements] = useState(initialAnnouncements);
+  const [submittedCount, setSubmittedCount] = useState(0);
 
   const toggleRead = (id: string) => {
     setAnnouncements(current =>
@@ -45,8 +48,13 @@ export function AnnouncementProvider({ children }: PropsWithChildren) {
     );
   };
 
+  const recordSubmission = () => {
+    setSubmittedCount(count => count + 1);
+  };
+
   return (
-    <AnnouncementContext.Provider value={{ announcements, toggleRead }}>
+    <AnnouncementContext.Provider
+      value={{ announcements, toggleRead, submittedCount, recordSubmission }}>
       {children}
     </AnnouncementContext.Provider>
   );
